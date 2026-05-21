@@ -17,7 +17,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void BuildFields()
         {
-            AddInputField("Category_Id", "Category Id");
             AddInputField("Category_Name", "Category Name");
         }
 
@@ -25,7 +24,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.AddCategory(new Category
             {
-                Category_Id = ReadInt("Category_Id"),
                 Category_Name = ReadRequiredText("Category_Name")
             });
 
@@ -38,7 +36,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.UpdateCategory(new Category
             {
-                Category_Id = ReadInt("Category_Id"),
+                Category_Id = GetSelectedGridInt("Category_Id"),
                 Category_Name = ReadRequiredText("Category_Name")
             });
 
@@ -48,7 +46,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void DeleteEntity()
         {
-            var categoryId = ReadInt("Category_Id");
+            var categoryId = GetSelectedGridInt("Category_Id");
             var deleteResult = MessageBox.Show("Kategori kaydini silmek istiyor musunuz?", "Silme Onayi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (deleteResult != DialogResult.Yes)
             {

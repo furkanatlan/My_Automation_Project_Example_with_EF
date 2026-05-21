@@ -17,7 +17,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void BuildFields()
         {
-            AddInputField("Customer_Id", "Customer Id");
             AddInputField("Customer_Name", "Customer Name");
             AddInputField("Customer_Surname", "Customer Surname");
             AddInputField("Customer_Email", "Customer Email");
@@ -28,7 +27,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.AddCustomer(new Customer
             {
-                Customer_Id = ReadInt("Customer_Id"),
                 Customer_Name = ReadRequiredText("Customer_Name"),
                 Customer_Surname = ReadRequiredText("Customer_Surname"),
                 Customer_Email = ReadRequiredText("Customer_Email"),
@@ -44,7 +42,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.UpdateCustomer(new Customer
             {
-                Customer_Id = ReadInt("Customer_Id"),
+                Customer_Id = GetSelectedGridInt("Customer_Id"),
                 Customer_Name = ReadRequiredText("Customer_Name"),
                 Customer_Surname = ReadRequiredText("Customer_Surname"),
                 Customer_Email = ReadRequiredText("Customer_Email"),
@@ -57,7 +55,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void DeleteEntity()
         {
-            var customerId = ReadInt("Customer_Id");
+            var customerId = GetSelectedGridInt("Customer_Id");
             var deleteResult = MessageBox.Show("Musteri kaydini silmek istiyor musunuz?", "Silme Onayi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (deleteResult != DialogResult.Yes)
             {

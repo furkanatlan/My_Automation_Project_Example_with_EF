@@ -17,7 +17,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void BuildFields()
         {
-            AddInputField("Product_Id", "Product Id");
             AddInputField("Product_Name", "Product Name");
             AddInputField("Product_Price", "Product Price");
             AddInputField("Category_Id", "Category Id");
@@ -27,7 +26,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.AddProduct(new Product
             {
-                Product_Id = ReadInt("Product_Id"),
                 Product_Name = ReadRequiredText("Product_Name"),
                 Product_Price = ReadDecimal("Product_Price"),
                 Category_Id = ReadInt("Category_Id")
@@ -42,7 +40,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.UpdateProduct(new Product
             {
-                Product_Id = ReadInt("Product_Id"),
+                Product_Id = GetSelectedGridInt("Product_Id"),
                 Product_Name = ReadRequiredText("Product_Name"),
                 Product_Price = ReadDecimal("Product_Price"),
                 Category_Id = ReadInt("Category_Id")
@@ -54,7 +52,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void DeleteEntity()
         {
-            var productId = ReadInt("Product_Id");
+            var productId = GetSelectedGridInt("Product_Id");
             var deleteResult = MessageBox.Show("Urun kaydini silmek istiyor musunuz?", "Silme Onayi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (deleteResult != DialogResult.Yes)
             {

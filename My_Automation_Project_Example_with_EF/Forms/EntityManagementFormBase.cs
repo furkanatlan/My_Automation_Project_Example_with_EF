@@ -187,6 +187,27 @@ namespace My_Automation_Project_Example_with_EF.Forms
             return value;
         }
 
+        protected int GetSelectedGridInt(string columnName)
+        {
+            if (DataGrid.CurrentRow == null || DataGrid.CurrentRow.IsNewRow)
+            {
+                throw new InvalidOperationException("Lutfen once grid uzerinden bir kayit seciniz.");
+            }
+
+            if (!DataGrid.Columns.Contains(columnName))
+            {
+                throw new InvalidOperationException(columnName + " kolonu grid uzerinde bulunamadi.");
+            }
+
+            var value = DataGrid.CurrentRow.Cells[columnName].Value;
+            if (value == null || !int.TryParse(value.ToString(), out var result))
+            {
+                throw new InvalidOperationException(columnName + " degeri okunamadi.");
+            }
+
+            return result;
+        }
+
         protected decimal ReadDecimal(string propertyName)
         {
             var rawValue = ReadRequiredText(propertyName);

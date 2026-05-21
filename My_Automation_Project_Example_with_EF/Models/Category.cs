@@ -13,7 +13,7 @@ namespace My_Automation_Project_Example_with_EF.Models
         }
 
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Category_Id { get; set; }
 
         [Required]

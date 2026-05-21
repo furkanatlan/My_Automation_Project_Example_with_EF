@@ -7,7 +7,7 @@ namespace My_Automation_Project_Example_with_EF.Models
     public class CustomerProduct
     {
         [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int CusPro_Id { get; set; }
 
         public int Customer_Id { get; set; }

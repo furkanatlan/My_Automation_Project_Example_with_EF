@@ -76,7 +76,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void BuildFields()
         {
-            AddInputField("CusPro_Id", "CusPro Id");
             AddInputField("Customer_Id", "Customer Id");
             AddInputField("Product_Id", "Product Id");
         }
@@ -90,7 +89,6 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.AddCustomerProduct(new CustomerProduct
             {
-                CusPro_Id = ReadInt("CusPro_Id"),
                 Customer_Id = ReadInt("Customer_Id"),
                 Product_Id = ReadInt("Product_Id")
             });
@@ -104,7 +102,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
         {
             _repository.UpdateCustomerProduct(new CustomerProduct
             {
-                CusPro_Id = ReadInt("CusPro_Id"),
+                CusPro_Id = GetSelectedGridInt("CusPro_Id"),
                 Customer_Id = ReadInt("Customer_Id"),
                 Product_Id = ReadInt("Product_Id")
             });
@@ -115,7 +113,7 @@ namespace My_Automation_Project_Example_with_EF.Forms
 
         protected override void DeleteEntity()
         {
-            var customerProductId = ReadInt("CusPro_Id");
+            var customerProductId = GetSelectedGridInt("CusPro_Id");
             var deleteResult = MessageBox.Show("Musteri-urun kaydini silmek istiyor musunuz?", "Silme Onayi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (deleteResult != DialogResult.Yes)
             {
