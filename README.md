@@ -39,15 +39,6 @@ Projede ayrıca `CustomerProduct` ara tablosu üzerinden satış/alışveriş il
 
 bilgileri RadioButton kontrolleri aracılığıyla kullanıcıya gösterilir.
 
----
-
-## 🖼️ Veri Tabanı Görseli
-
-Aşağıdaki görsel, projede kullanılan 4 temel veri tabanı tablosunu göstermektedir:
-
-<p align="center">
-  <img src="assets/database-schema.png" alt="Database Schema" width="850"/>
-</p>
 
 ---
 
@@ -418,7 +409,7 @@ My_Automation_Project_Example_with_EF.sln
 ```xml
 <connectionStrings>
   <add name="CustomerDbContext"
-       connectionString="Data Source=DESKTOP-PRC22H3\SQLEXPRESS;Initial Catalog=Otomasyon_Ybs2b;Integrated Security=True"
+       connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=Otomasyon_Ybs2b;Integrated Security=True"
        providerName="System.Data.SqlClient" />
 </connectionStrings>
 ```

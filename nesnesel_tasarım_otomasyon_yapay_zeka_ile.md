@@ -8,7 +8,7 @@ veri tabanının connection string bilgisi yer almaktadır.
 
 <connectionStrings>
   <add name="CustomerDbContext" 
-       connectionString="Data Source=DESKTOP-PRC22H3\SQLEXPRESS;Initial Catalog=Otomasyon_Ybs2b;Integrated Security=True" 
+       connectionString="Data Source=.\SQLEXPRESS;Initial Catalog=Otomasyon;Integrated Security=True" 
        providerName="System.Data.SqlClient" />
 </connectionStrings>
 
